@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest &amp; SIP Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Compound interest &amp; SIP calculator</h1>
+  <div class="tabs">
+    <button id="tab-ci" class="on">Compound interest</button>
+    <button id="tab-sip">SIP</button>
+  </div>
+
+  <div class="grid">
+    <section class="card" id="form">
+      <label class="ci sip">Starting amount (₹)<input id="start" type="number" min="0"></label>
+      <label class="sip">Monthly investment (₹)<input id="monthly" type="number" min="0"></label>
+      <label class="ci sip">Years<input id="years" type="number" min="1" max="60"></label>
+      <label class="ci sip">Rate per year (%)<input id="rate" type="number" min="0" max="50" step="0.1"></label>
+      <label class="sip">Increase SIP every year by (%)<input id="step_up" type="number" min="0" max="50"></label>
+      <label class="ci">Interest added
+        <select id="freq">
+          <option value="1">Yearly</option><option value="2">Half-yearly</option>
+          <option value="4">Quarterly</option><option value="12">Monthly</option><option value="365">Daily</option>
+        </select>
+      </label>
+      <button id="submit" type="button" class="submit">Submit</button>
+      <p id="error" role="alert"></p>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <p id="placeholder" class="placeholder">Enter your details and press Submit to see the result and graph.</p>
+      <div id="results" class="hidden">
+      <div class="k">Final value</div>
+      <div id="value" class="big">–</div>
+      <div id="words" class="words"></div>
+      <div class="stats">
+        <div class="stat inv"><div class="k">Invested</div><div id="invested" class="v">–</div></div>
+        <div class="stat gain"><div class="k">Gains</div><div id="gains" class="v">–</div></div>
+      </div>
+      <div class="legend"><span><i class="inv"></i>Invested</span><span><i class="gain"></i>Gains</span></div>
+      <div id="chart"></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Year</th><th>Invested</th><th>Gains</th><th>Value</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="learn">
+    <h2>Know the basics</h2>
+    <div class="learn-grid">
+      <article class="card">
+        <h3>What is compound interest?</h3>
+        <p>Compound interest is interest earned on your original money <b>and</b> on the interest that was added earlier, so you earn interest on interest. Simple interest is paid only on the original amount, so compound interest grows faster the longer you stay invested.</p>
+        <div class="formula">A = P × (1 + r/n)<sup>n×t</sup></div>
+        <ul>
+          <li><b>A</b> = final amount</li>
+          <li><b>P</b> = starting amount</li>
+          <li><b>r</b> = yearly interest rate as a decimal (8% = 0.08)</li>
+          <li><b>n</b> = how many times interest is added in a year (yearly = 1, monthly = 12)</li>
+          <li><b>t</b> = number of years</li>
+        </ul>
+        <p>Interest earned = A − P.</p>
+        <p class="eg"><b>Example:</b> ₹1,00,000 at 8% a year for 10 years, added yearly, becomes about ₹2,15,892.</p>
+      </article>
+      <article class="card">
+        <h3>What is a SIP?</h3>
+        <p>A SIP (Systematic Investment Plan) means investing a fixed amount every month, usually in a mutual fund, instead of putting in one big amount. Money you invest early has more time to grow, and investing every month spreads your buying across good and bad market periods.</p>
+        <div class="formula">FV = P × [ ((1 + i)<sup>n</sup> − 1) ÷ i ] × (1 + i)</div>
+        <ul>
+          <li><b>FV</b> = value at the end</li>
+          <li><b>P</b> = amount invested every month</li>
+          <li><b>i</b> = monthly rate = yearly rate ÷ 12 ÷ 100</li>
+          <li><b>n</b> = number of months = years × 12</li>
+        </ul>
+        <p>The formula assumes each instalment goes in at the start of the month. This calculator also handles a starting amount and a yearly SIP increase by working month by month.</p>
+        <p class="eg"><b>Example:</b> ₹10,000 a month at 12% a year for 15 years: you invest ₹18,00,000 and it grows to about ₹50,45,760.</p>
+      </article>
+    </div>
+    <p class="note">Real SIP returns are not fixed. They go up and down with the market, so treat every result here as an estimate. Taxes, fees and inflation are not included.</p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
